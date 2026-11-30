@@ -4,11 +4,26 @@ import { useRef, useState } from "react";
 import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 
 const LINES = [
-  "The device plugs straight into the PC.",
-  "Secure Boot stays on. The PC’s own system does not start.",
-  "Files are copied onto the card. Each one gets a SHA-256.",
-  "The chip signs that finished collection.",
-  "Another computer checks the signature and writes the reports.",
+  {
+    title: "Plug in",
+    text: "The device goes straight into a USB port, not a hub. The collector starts from the device, so nothing is installed on the PC being examined.",
+  },
+  {
+    title: "Boot chain",
+    text: "Secure Boot stays on: Microsoft-signed shim 15.8, then Canonical-signed GRUB and a signed kernel, then phboot. The PC’s own Windows or Linux does not start, and the disks are opened read-only.",
+  },
+  {
+    title: "Copy and hash",
+    text: "Files land on PH-EVIDENCE. Each one gets a SHA-256 in manifest.csv, so a change made later can be seen. File-system journals are not replayed at mount.",
+  },
+  {
+    title: "Seal",
+    text: "The chip signs SHA-256 of an ASCII message. The seal field in that message is the hex SHA-256 of the SEAL.sha256 file. The host supplies the time, because the device has no clock.",
+  },
+  {
+    title: "Report",
+    text: "A different computer checks the signature and every hash, then writes report.html, report.xlsx and report.pdf. The signature does not prove the suspect PC was honest.",
+  },
 ];
 
 export function Storyboard() {
@@ -25,9 +40,12 @@ export function Storyboard() {
   return (
     <div ref={ref} className="story-film">
       {LINES.map((line, i) => (
-        <figure key={line} className={`story-frame ${i === scene ? "is-on" : ""}`}>
+        <figure key={line.title} className={`story-frame ${i === scene ? "is-on" : ""}`}>
           <Scene n={i} />
-          <figcaption className="mx-auto mt-2 max-w-lg text-center text-sm text-zinc-400">{line}</figcaption>
+          <figcaption className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-zinc-400">
+            <span className="font-medium text-zinc-200">{line.title}. </span>
+            {line.text}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -36,7 +54,7 @@ export function Storyboard() {
 
 function Scene({ n }: { n: number }) {
   return (
-    <svg viewBox="0 0 720 320" className="mx-auto h-auto w-full max-w-3xl" role="img" aria-label={LINES[n]}>
+    <svg viewBox="0 0 720 320" className="mx-auto h-auto w-full max-w-3xl" role="img" aria-label={LINES[n].title}>
       <rect width="720" height="320" fill="transparent" />
       {n === 0 ? <PlugScene /> : null}
       {n === 1 ? <BootScene /> : null}

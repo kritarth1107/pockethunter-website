@@ -1,3 +1,4 @@
+import { FeatureRow } from "@/components/FeatureRow";
 import { Breadcrumbs, HardwareNav, Sources } from "@/components/PageHero";
 import { SdPackets } from "@/components/visual/PacketLane";
 import { DiskBar } from "@/components/visual/ProportionBar";
@@ -15,30 +16,48 @@ export default function StoragePage() {
     <div className="wrap">
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/hardware/", label: "Hardware" }, { label: "Storage" }]} />
       <header className="page-hero">
+        <p className="kicker">Storage</p>
         <h1>One card. One disk.</h1>
-        <p className="lede">Hover the bar. Watch copies land in the evidence region.</p>
+        <p className="lede">Hover a region. The packets show where a copy is allowed to land.</p>
       </header>
       <HardwareNav current="storage" />
-      <DiskBar />
-      <div className="mt-12">
-        <SdPackets />
-      </div>
-      <details className="seo-foot border-t border-white/10 pt-4 text-sm text-zinc-400">
-        <summary className="cursor-pointer text-zinc-500">Why one LUN, and the bus</summary>
-        <div className="prose mt-4 space-y-3">
-          <p>
-            UEFI firmware based on EDK2/OVMF would not boot a two-LUN device in testing. The card is one disk.
-            The disk reports itself writable. Writes that touch the MBR, the gap, or PH-SYSTEM are refused with
-            DATA PROTECT unless UNLOCK was accepted. Default system size is 4 GiB, so the protected range is
-            8,390,656 sectors. A card smaller than that plus 64 MiB is refused with “SD card too small”.
-          </p>
-          <p>
-            SDMMC slot 0, 4-bit: CLK 43, CMD 44, D0–D3 on 39–42, power on GPIO45 through an AO3401. There is no
-            card-detect GPIO. 40 MHz is the Kconfig setting. The “25 MB/s” line is that setting’s help text, not
-            a measured speed. 128 GB is an example in the firmware README.
-          </p>
-        </div>
-      </details>
+
+      <FeatureRow
+        eyebrow="The layout"
+        title="PH-SYSTEM holds the tools. PH-EVIDENCE holds the case."
+        visual={<DiskBar />}
+      >
+        <p>
+          UEFI firmware based on EDK2/OVMF would not boot a two-LUN device in testing, so the card is one disk.
+          The disk reports itself writable. That is not the same as every sector accepting a write. Writes that
+          touch the MBR, the gap, or PH-SYSTEM are refused with DATA PROTECT unless UNLOCK was accepted.
+        </p>
+        <p>
+          The default system size is 4 GiB FAT32, so the protected range is 8,390,656 sectors. PH-SYSTEM carries
+          the boot files and START-HERE. PH-EVIDENCE is exFAT, and Cases/ is written there. A card smaller than
+          the system size plus 64 MiB is refused with “SD card too small”. The 128 GB figure in the firmware
+          README is an example.
+        </p>
+      </FeatureRow>
+
+      <FeatureRow
+        flip
+        eyebrow="The bus"
+        title="Four data lines, a clock, and power that is on by default."
+        visual={<SdPackets />}
+      >
+        <p>
+          SDMMC slot 0, 4-bit: CLK GPIO43, CMD GPIO44, D0–D3 on GPIO39–42. Card VDD is ESP_3V3 through an AO3401
+          gated by GPIO45 (active low). A 51 kΩ pull-down holds the card on by default. There is no card-detect
+          GPIO. The SD IO bank uses on-chip LDO_VO4 at 3.3 V. UHS-I is not used, because there is no 1.8 V switch.
+        </p>
+        <p>
+          40 MHz is the Kconfig clock. The help text calls that “SD High Speed (25 MB/s bus)”. That sentence is
+          the comment, not a measured speed. Running 4-bit at 40 MHz with the board’s 51 kΩ pull-ups has not been
+          verified on hardware.
+        </p>
+      </FeatureRow>
+
       <Sources
         files={[
           { path: "firmware/README.md", note: "SD pins, power, sense codes, card-size rule" },

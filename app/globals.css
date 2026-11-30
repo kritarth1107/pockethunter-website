@@ -221,7 +221,7 @@ a.card:hover { color: #fafafa; border-color: rgba(255,255,255,0.28); }
   .subnav a:last-child { border-right: 0; }
 }
 
-.crumbs { margin: 0 0 0.2rem; }
+.crumbs { margin: 2rem 0 0.85rem; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: #71717a; }
 .crumbs a { color: #a1a1aa; text-decoration: none; }
 .crumbs a:hover { color: #fafafa; }
@@ -660,6 +660,117 @@ main { min-width: 0; }
 .spin-orbit-rev { animation: spin-orbit 36s linear infinite reverse; }
 @keyframes spin-orbit { to { transform: rotate(360deg); } }
 .seo-foot { margin-top: 2.5rem; }
+
+.feature-row {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  padding: 3.25rem 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.feature-copy h2 { margin-bottom: 0.7rem; }
+.feature-body { color: #a1a1aa; font-size: 1rem; line-height: 1.7; }
+.feature-body p { margin: 0 0 0.85rem; max-width: 62ch; }
+.feature-body ul, .feature-body ol { margin: 0.2rem 0 0.85rem; padding-left: 1.15rem; color: #d4d4d8; }
+.feature-body li { margin: 0.35rem 0; max-width: 62ch; }
+.feature-visual { min-width: 0; position: relative; }
+@media (min-width: 960px) {
+  .feature-row { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 2.75rem; }
+  .feature-row.is-flip .feature-copy { order: 2; }
+}
+
+.magic-card {
+  position: relative;
+  min-width: 0;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  background:
+    radial-gradient(380px circle at var(--mx, 20%) var(--my, 0%), rgba(245,197,66,0.16), transparent 42%),
+    #0c0c0e;
+  padding: 1rem 1.05rem;
+}
+.magic-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 700px) {
+  .magic-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .magic-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.shine-wrap { position: relative; overflow: hidden; border-radius: 1rem; padding: 1px; }
+.shine-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(from 0deg, transparent 0 72%, #f5c542 86%, #fb7185 100%);
+  animation: spin-orbit 9s linear infinite;
+}
+.shine-inner { position: relative; border-radius: inherit; background: #09090b; }
+
+.shimmer-btn {
+  position: relative;
+  display: inline-flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #fafafa;
+  color: #09090b;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+.shimmer-btn span { position: relative; z-index: 1; }
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(245,197,66,0.7) 50%, transparent 68%);
+  transform: translateX(-120%);
+  animation: shimmer-slide 2.6s ease-in-out infinite;
+}
+@keyframes shimmer-slide { to { transform: translateX(120%); } }
+
+.ripple-stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.ripple-ring {
+  position: absolute;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245,197,66,0.35);
+  animation: ripple-out 3.8s ease-out infinite;
+}
+@keyframes ripple-out {
+  from { transform: scale(0.45); opacity: 0.65; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+.alist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.alist li {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.75rem;
+  background: #0c0c0e;
+  padding: 0.7rem 0.85rem;
+  animation: alist-in 0.55s ease both;
+}
+.alist strong { display: block; color: #fafafa; font-weight: 550; }
+.alist span { display: block; margin-top: 0.2rem; color: #a1a1aa; font-size: 0.9rem; line-height: 1.5; }
+@keyframes alist-in { from { opacity: 0; transform: translateY(8px); } }
+
+.stat-row {
+  display: grid;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.stat-row div { padding: 1.4rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+@media (min-width: 800px) {
+  .stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-row div { border-bottom: 0; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat-row div:last-child { border-right: 0; }
+}
 @media (max-width: 700px) {
   .orbit-stage { height: 440px; }
   .orbit-fit { transform: scale(.72); }

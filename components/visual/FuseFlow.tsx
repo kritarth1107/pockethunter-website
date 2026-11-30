@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 const STEPS = [
-  { id: "sb", title: "Secure Boot v2", line: "RSA-3072 on a release image." },
-  { id: "fe", title: "Flash encryption", line: "XTS-AES-128. The key is born on the chip." },
-  { id: "key", title: "eFuse ECDSA", line: "P-256. Software cannot read it back." },
-  { id: "mark", title: "PHC1 marker", line: "Burned into BLOCK3 if that block is blank." },
+  { id: "sb", title: "Secure Boot v2", line: "RSA-3072 on a release image. The chip will only boot firmware signed with that key, so a swapped image does not start." },
+  { id: "fe", title: "Flash encryption", line: "XTS-AES-128. The key is born on the chip. Pulling the W25Q128JV off the board does not yield a plaintext image." },
+  { id: "key", title: "eFuse ECDSA", line: "P-256, and only on chip revision v3.0 or later. Software cannot read the key back. v1.x boards can only use a development key." },
+  { id: "mark", title: "PHC1 marker", line: "Written into eFuse BLOCK3 when that block is blank, so a release image can be recognised. First boot of a release image burns these fuses. They cannot be cleared." },
 ];
 
 export function FuseFlow() {

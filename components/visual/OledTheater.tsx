@@ -6,12 +6,12 @@ import { OledScreen, type OledState } from "@/components/OledScreen";
 
 const ID = "3F9A0C11D2E4B758";
 
-const STATES: { id: string; state: OledState }[] = [
-  { id: "ready", state: { kind: "boot", id: ID, status: "Ready" } },
-  { id: "nosd", state: { kind: "boot", id: ID, status: "No SD card" } },
-  { id: "link", state: { kind: "connected" } },
-  { id: "copy", state: { kind: "progress", pct: 40, text: "Copying wallets" } },
-  { id: "done", state: { kind: "done", text: "Remove device" } },
+const STATES: { id: string; state: OledState; note: string }[] = [
+  { id: "ready", state: { kind: "boot", id: ID, status: "Ready" }, note: "Boot face: the device ID and Ready. 3F9A0C11D2E4B758 is the example in DEVICE-PROTOCOL.md, not a unit shipped from this tree." },
+  { id: "nosd", state: { kind: "boot", id: ID, status: "No SD card" }, note: "No card. There is nowhere to write a case. A missing OLED is not a failure, but a missing card is." },
+  { id: "link", state: { kind: "connected" }, note: "A host has configured the USB device. The green LED on GPIO3 lights for the same reason. It is not drawn on this panel." },
+  { id: "copy", state: { kind: "progress", pct: 40, text: "Copying wallets" }, note: "SHOW from the collector: a percent and a short line. This frame is the live collector reporting progress." },
+  { id: "done", state: { kind: "done", text: "Remove device" }, note: "Live mode’s DONE text is “Remove device”. Boot mode sends “DONE - remove device”, waits eight seconds, then powers the PC off." },
 ];
 
 export function OledTheater() {
@@ -37,7 +37,7 @@ export function OledTheater() {
           ))}
         </div>
       </div>
-      <figcaption className="figure-cap text-center">The same 128×64 layouts as ph_screen.c. The live collector’s DONE text is “Remove device”.</figcaption>
+      <figcaption className="figure-cap text-center">{current.note} Drawn with the same 128×64 layout as ph_screen.c.</figcaption>
     </figure>
   );
 }

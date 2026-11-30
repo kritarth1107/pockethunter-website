@@ -3,12 +3,12 @@
 import { useState } from "react";
 
 const STEPS = [
-  { id: "boot", title: "Boot the PC", line: "Choose the device in the boot menu. Wait until the screen says DONE.", scene: 0 },
-  { id: "live", title: "Live, already unlocked", line: "Windows: open PH-SYSTEM and double-click START-HERE.exe.", scene: 1 },
-  { id: "stick", title: "Boot stick", line: "A 2 GB stick can boot. Those collections are not device-signed.", scene: 2 },
-  { id: "pen", title: "Pen drive", line: "exFAT. Double-click Collect.exe. Remove it at COLLECTION COMPLETE.", scene: 3 },
-  { id: "phone", title: "Android", line: "ADB over USB. No app is installed on the phone.", scene: 4 },
-  { id: "report", title: "Analyze later", line: "On the investigator’s PC. Optional OCR needs Tesseract.", scene: 5 },
+  { id: "boot", title: "Boot the PC", line: "Plug straight in, not through a hub, and choose the device in the boot menu. When the screen says DONE, remove it. The PC switches itself off. Secure Boot stays on.", scene: 0 },
+  { id: "live", title: "Live, already unlocked", line: "The PC is already running. On Windows, open PH-SYSTEM and double-click START-HERE.exe. On Linux, one command runs the same launcher. This path can see programs, connections and volumes that are already open.", scene: 1 },
+  { id: "stick", title: "Boot stick", line: "A stick of 2 GB or more can boot the same system. Copy the licence onto PH-SYSTEM. Collections land in Cases/ on PH-EVIDENCE, and they are not device-signed.", scene: 2 },
+  { id: "pen", title: "Pen drive", line: "Format exFAT and unzip the package to the root. Double-click Collect.exe. Remove the drive only when the green COLLECTION COMPLETE line appears.", scene: 3 },
+  { id: "phone", title: "Android", line: "ADB over USB, with developer options and USB debugging on. No app is installed. App-private data is not collected. This path was tested against a simulated phone.", scene: 4 },
+  { id: "report", title: "Analyze later", line: "On the investigator’s PC, not the suspect’s. The analyzer checks hashes and the signature, then writes the reports. Reading text out of photos needs Tesseract.", scene: 5 },
 ];
 
 export function StepFilm() {

@@ -11,11 +11,11 @@ const NODES = [
 ];
 
 const LINES: Record<string, string> = {
-  fw: "C on ESP-IDF. Speaks PH1 and guards the card.",
-  dev: "Opens the text port, challenges the device, asks for the seal.",
-  col: "Copies evidence and writes SHA-256. Installs nothing.",
-  sd: "PH-EVIDENCE holds Cases/. The analyzer reads it later.",
-  an: "Checks every hash and the signature, then writes the reports.",
+  fw: "C on ESP-IDF. It speaks PH1 and refuses writes to the front of the card while locked. The PC tools never replace this firmware.",
+  dev: "The Go device package opens the text port, sends CHALLENGE, and asks for the seal after the collection is written.",
+  col: "The collector copies evidence and writes a SHA-256 for each file. It installs nothing on the machine being examined.",
+  sd: "PH-EVIDENCE holds Cases/. Boot mode does not create live/, because the disk was not the running system.",
+  an: "The analyzer checks every hash and the device signature, then writes the reports. It does not look up balances.",
 };
 
 export function ArchSketch() {

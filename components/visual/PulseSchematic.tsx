@@ -3,9 +3,24 @@
 import { useState } from "react";
 
 const GROUPS = [
-  { id: "i2c", label: "I2C", color: "#fb7185" },
-  { id: "sd", label: "SDMMC", color: "#f5c542" },
-  { id: "usb", label: "USB", color: "#e4e4e7" },
+  {
+    id: "i2c",
+    label: "I2C",
+    color: "#fb7185",
+    note: "SDA is GPIO7 and SCL is GPIO8, with 2.2 kΩ pull-ups, 400 kHz, address 0x3C. Some modules answer at 0x3D. A missing panel is not a failure: the collector still runs.",
+  },
+  {
+    id: "sd",
+    label: "SDMMC",
+    color: "#f5c542",
+    note: "Slot 0, 4-bit: CLK 43, CMD 44, D0–D3 on GPIO39–42, card power on GPIO45 through an AO3401. 40 MHz is the Kconfig setting. The “25 MB/s” line is that setting’s help text, not a measured speed.",
+  },
+  {
+    id: "usb",
+    label: "USB",
+    color: "#e4e4e7",
+    note: "U8 is USB0 pins 49 and 50, the High-Speed port the collector uses. U5 is GPIO25 and GPIO24, for logs and flashing. Which socket is silk-screened HIGH-SPEED USB OTG is unverified.",
+  },
 ];
 
 export function PulseSchematic() {
@@ -38,7 +53,10 @@ export function PulseSchematic() {
           </button>
         ))}
       </div>
-      <figcaption className="figure-cap text-center">Pulses follow the nets this firmware uses. Slot 0 pins are fixed. Which socket is silk-screened HIGH-SPEED USB OTG is unverified.</figcaption>
+      <figcaption className="figure-cap text-center">
+        <span className="font-medium text-zinc-200">{GROUPS.find((g) => g.id === group)?.label}. </span>
+        {GROUPS.find((g) => g.id === group)?.note}
+      </figcaption>
     </figure>
   );
 }

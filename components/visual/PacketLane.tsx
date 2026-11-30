@@ -26,7 +26,7 @@ export function UsbPackets() {
         <text x="300" y="58" fill="#a1a1aa" fontSize="12" fontFamily="ui-monospace, monospace">HELLO · SHOW · SEAL · DONE</text>
         <text x="300" y="138" fill="#a1a1aa" fontSize="12" fontFamily="ui-monospace, monospace">sectors → microSD</text>
       </svg>
-      <figcaption className="figure-cap">U8 enumerates as text plus one disk. Packets are the two USB functions, drawn in motion.</figcaption>
+      <figcaption className="figure-cap">U8 enumerates as CDC-ACM text plus one mass-storage disk. The text port carries PH1. The disk is the card. One LUN, because a two-LUN device would not boot under EDK2/OVMF in testing.</figcaption>
     </figure>
   );
 }
@@ -46,7 +46,7 @@ export function SdPackets() {
           <rect key={i} width="16" height="20" rx="2" fill="#fafafa" className="packet" style={{ offsetPath: 'path("M 180 75 H 500")', animationDelay: `${i * 0.45}s` }} />
         ))}
       </svg>
-      <figcaption className="figure-cap">Writes that stay inside PH-EVIDENCE are allowed. The front of the card is refused while locked.</figcaption>
+      <figcaption className="figure-cap">Copies that stay inside PH-EVIDENCE are allowed. Writes that touch the MBR, the gap, or PH-SYSTEM are refused with DATA PROTECT while the card is locked. The disk itself is still reported writable.</figcaption>
     </figure>
   );
 }
