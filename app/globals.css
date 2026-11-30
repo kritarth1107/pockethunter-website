@@ -499,6 +499,176 @@ tr:last-child td { border-bottom: 0; }
 .marquee-viewport:hover .animate-marquee { animation-play-state: paused; }
 main { min-width: 0; }
 
+.orbit-stage {
+  position: relative;
+  height: 560px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  touch-action: none;
+  cursor: grab;
+}
+.orbit-stage:active { cursor: grabbing; }
+.orbit-shadow {
+  position: absolute;
+  width: 280px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%);
+  transform: translateY(150px);
+  pointer-events: none;
+}
+.orbit-fit { transform: scale(1); }
+.orbit-rig {
+  width: 420px;
+  height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.slab, button.chip, button.port, button.sdcard, button.oled-mod, button.hot {
+  appearance: none;
+  background-clip: padding-box;
+}
+.slab {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.pcb {
+  left: 30px;
+  top: 28px;
+  width: 360px;
+  height: 196px;
+  border-radius: 14px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.05), transparent 40%),
+    repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(245,197,66,.05) 19px),
+    linear-gradient(180deg, #1c1f18, #10120e);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 10px 0 #070806, 0 18px 28px rgba(0,0,0,.35);
+}
+.pcb::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255,255,255,.08);
+  pointer-events: none;
+}
+.chip, .port, .oled-mod, .sdcard, .hot {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+.chip {
+  background: linear-gradient(180deg, #2a2a2e, #121214);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px;
+  box-shadow: 0 8px 0 #050505;
+}
+.chip[data-on="true"], .port[data-on="true"], .oled-mod[data-on="true"], .sdcard[data-on="true"], .hot[data-on="true"] {
+  outline: 2px solid #f5c542;
+  outline-offset: 3px;
+}
+.esp { left: 118px; top: 62px; width: 108px; height: 84px; transform: translateZ(16px); }
+.flashchip { left: 250px; top: 78px; width: 72px; height: 40px; transform: translateZ(10px); }
+.port {
+  width: 34px;
+  height: 46px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #3f3f46, #d4d4d8 45%, #27272a);
+  box-shadow: 0 6px 0 #09090b;
+}
+.port-l { left: 4px; top: 96px; transform: translateZ(12px) rotateY(-18deg); }
+.port-r { left: 382px; top: 96px; transform: translateZ(12px) rotateY(18deg); }
+.sdcard {
+  left: 168px;
+  top: -6px;
+  width: 78px;
+  height: 52px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3f3f46, #18181b);
+  border: 1px solid rgba(255,255,255,.25);
+  transform: translateZ(8px);
+  box-shadow: 0 6px 0 #050505;
+}
+.oled-mod {
+  left: 108px;
+  top: -36px;
+  width: 176px;
+  height: 96px;
+  border-radius: 10px;
+  background: #18181b;
+  border: 1px solid rgba(255,255,255,.22);
+  transform: translateZ(78px);
+  box-shadow: 0 16px 0 rgba(0,0,0,.35);
+  overflow: hidden;
+}
+.oled-glass {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 14px;
+  bottom: 12px;
+  background: #050805;
+  border-radius: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.led-dot, .boot-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translateZ(14px);
+}
+.led-dot { left: 58px; top: 168px; background: radial-gradient(circle at 40% 40%, #bbf7d0, #166534 60%, #052e16); }
+.boot-dot { left: 92px; top: 164px; width: 22px; height: 22px; background: radial-gradient(circle at 40% 40%, #52525b, #09090b 70%); border: 1px solid #e4e4e7; }
+.screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a1a1aa, #27272a 60%);
+  transform: translateZ(4px);
+  pointer-events: none;
+}
+.packet {
+  offset-distance: 0%;
+  animation: packet-run 3.2s linear infinite;
+}
+@keyframes packet-run { to { offset-distance: 100%; } }
+.pulse-dot { animation: pulse-run 2.4s linear infinite; }
+@keyframes pulse-run { to { offset-distance: 100%; } }
+.fill-grow { transform-origin: left center; animation: fill-grow 2.8s ease-in-out infinite alternate; }
+@keyframes fill-grow { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+.story-film { display: grid; gap: 2.5rem; }
+.story-frame { opacity: 0.38; transition: opacity 0.4s ease; }
+.story-frame.is-on { opacity: 1; }
+.story-pin {
+  position: sticky;
+  top: 4.5rem;
+  min-height: calc(100vh - 6rem);
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+}
+.wave-move { animation: wave-shift 1.6s linear infinite; }
+@keyframes wave-shift { to { stroke-dashoffset: -40; } }
+.spin-orbit { animation: spin-orbit 36s linear infinite; }
+.spin-orbit-rev { animation: spin-orbit 36s linear infinite reverse; }
+@keyframes spin-orbit { to { transform: rotate(360deg); } }
+.seo-foot { margin-top: 2.5rem; }
+@media (max-width: 700px) {
+  .orbit-stage { height: 440px; }
+  .orbit-fit { transform: scale(.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-frame { opacity: 1; transition: none; }
+  .packet, .pulse-dot, .fill-grow, .wave-move, .spin-orbit, .spin-orbit-rev { animation: none; }
+}
+
 @media (max-width: 860px) {
   .hero-grid, .split, .explorer, .arch-layout, .build-layout, .cards, .pin-layout {
     grid-template-columns: 1fr;

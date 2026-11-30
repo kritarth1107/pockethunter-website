@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { HardwareExplorer } from "@/components/HardwareExplorer";
-import { HardwareScroll } from "@/components/HardwareScroll";
 import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
+import { Breadcrumbs, HardwareNav, Sources } from "@/components/PageHero";
+import { OrbitDevice } from "@/components/visual/OrbitDevice";
+import { PulseSchematic } from "@/components/visual/PulseSchematic";
 import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -25,61 +25,26 @@ export default function HardwarePage() {
           category: "Forensic USB device",
           brand: { "@type": "Brand", name: "PocketHunter" },
           url: `${SITE}/hardware/`,
-          isRelatedTo: {
-            "@type": "Product",
-            name: "DFRobot FireBeetle 2 ESP32-P4",
-            sku: "DFR1172",
-          },
+          isRelatedTo: { "@type": "Product", name: "DFRobot FireBeetle 2 ESP32-P4", sku: "DFR1172" },
         }}
       />
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Hardware" }]} />
-      <PageHero
-        kicker="PH-DOC / 03"
-        title="One board, a card, and a screen."
-        lede="Click a part. The chip is a DFRobot FireBeetle 2 ESP32-P4, DFR1172."
-      />
+      <header className="page-hero">
+        <h1>Turn the board.</h1>
+        <p className="lede">Drag it. Click a part. This is the FireBeetle 2 the firmware targets, not a custom case.</p>
+      </header>
       <HardwareNav current="overview" />
-      <div className="callout warn">
-        <strong>Hardware status. </strong>
-        The firmware compiles, and the host unit tests pass (529 checks in the firmware README). It has not
-        been run on the board. Pin roles below come from the firmware README&apos;s reading of the DFRobot wiki,
-        schematic V1.0 (2025-04-10) and ESP-IDF headers — not from a board bring-up.
+      <OrbitDevice />
+      <div className="mt-12">
+        <PulseSchematic />
       </div>
-      <HardwareScroll />
-      <h2 className="mt-10">Click a part</h2>
-      <HardwareExplorer />
-      <section className="cards" style={{ marginTop: "1.2rem" }}>
-        <Link className="card" href="/hardware/board/">
-          <span className="index-no">Board</span>
-          <h3>ESP32-P4 and flash</h3>
-          <p>Revision v3.0+, eFuse key, 16 MB W25Q128JV, partition table, secure boot.</p>
-        </Link>
-        <Link className="card" href="/hardware/storage/">
-          <span className="index-no">Storage</span>
-          <h3>microSD disk</h3>
-          <p>One USB disk. Writes to PH-SYSTEM are refused while locked. Evidence sits on the rest of the card.</p>
-        </Link>
-        <Link className="card" href="/hardware/display/">
-          <span className="index-no">Display</span>
-          <h3>OLED states</h3>
-          <p>Boot, connected, progress bar, DONE. Missing panel is not a failure.</p>
-        </Link>
-        <Link className="card" href="/hardware/usb/">
-          <span className="index-no">USB</span>
-          <h3>Composite device</h3>
-          <p>High-Speed OTG, CDC-ACM plus one LUN, and the PH1 command bench.</p>
-        </Link>
-        <Link className="card" href="/hardware/wiring/">
-          <span className="index-no">Wiring</span>
-          <h3>Pins and BOM</h3>
-          <p>Every GPIO this firmware claims, the OLED hookup, and the parts the repo names.</p>
-        </Link>
-        <Link className="card" href="/build/">
-          <span className="index-no">Build</span>
-          <h3>Provision it</h3>
-          <p>Development flash, card layout, and the irreversible production eFuse sequence.</p>
-        </Link>
-      </section>
+      <nav className="mt-8 flex flex-wrap gap-3 text-sm" aria-label="Hardware pages">
+        <Link href="/hardware/board/" className="text-zinc-300 underline decoration-white/20 underline-offset-4">Board</Link>
+        <Link href="/hardware/storage/" className="text-zinc-300 underline decoration-white/20 underline-offset-4">Storage</Link>
+        <Link href="/hardware/display/" className="text-zinc-300 underline decoration-white/20 underline-offset-4">Display</Link>
+        <Link href="/hardware/usb/" className="text-zinc-300 underline decoration-white/20 underline-offset-4">USB</Link>
+        <Link href="/hardware/wiring/" className="text-zinc-300 underline decoration-white/20 underline-offset-4">Wiring</Link>
+      </nav>
       <Sources
         files={[
           { path: "firmware/README.md", note: "Board, pins, USB, SD, OLED, unverified list" },
