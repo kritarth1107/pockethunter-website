@@ -4,7 +4,7 @@ export type Faq = { q: string; a: string };
 export const FAQS: Faq[] = [
   {
     q: "What is PocketHunter?",
-    a: "PocketHunter is cryptocurrency forensics software for Windows, Linux and Android. It has three parts: a USB collector device, a collector program that searches and copies evidence without installing anything, and an analyzer that checks the collection and writes reports on the investigator's PC.",
+    a: "It is a way to collect cryptocurrency evidence from a Windows or Linux PC, or an Android phone, and check that collection afterwards. There are three pieces. The collector device is a USB gadget you plug into the computer. The collector is the program that starts from that device: it searches and copies, and it does not install itself. The analyzer runs later, on the investigator's computer, checks the copies, and writes the reports.",
   },
   {
     q: "Does the collector install anything on the suspect PC?",
@@ -12,7 +12,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What is the difference between boot mode and live mode?",
-    a: "Boot mode starts the PC from the device (or a boot stick) so the PC's own Windows or Linux never runs. Disks are marked read-only in the kernel and mounted read-only, and Secure Boot stays on. Live mode runs on an already unlocked PC: double-click START-HERE.exe, or run the Linux launcher. Live mode can also see things that exist only while the PC is running, such as running programs, network connections, the clipboard and Wi-Fi passwords. Both modes can use the same device.",
+    a: "Boot mode starts the PC from the device, so the PC's own Windows or Linux never runs. Its disks are opened read-only and Secure Boot stays on. Live mode runs on a PC that is already unlocked: double-click START-HERE.exe, or one Linux command. Use live mode when you need things that disappear at shutdown — running programs, network connections, the clipboard, Wi-Fi passwords, or a BitLocker volume that is already open. Both modes can use the same device.",
   },
   {
     q: "What does the device signature prove?",

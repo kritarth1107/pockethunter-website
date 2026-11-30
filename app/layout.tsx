@@ -1,19 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, Source_Sans_3, Syne } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { AUTHOR, AUTHOR_URL, SITE } from "@/lib/site";
 import "./globals.css";
 
-const display = Syne({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const sans = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -22,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s · PocketHunter",
   },
   description:
-    "PocketHunter is cryptocurrency forensics for Windows, Linux and Android: a USB collector device, a collector that installs nothing, and an analyzer that seals evidence with the device.",
+    "PocketHunter is cryptocurrency forensics for Windows, Linux and Android: a USB collector device, a collector that installs nothing, and an analyzer that checks the evidence.",
   applicationName: "PocketHunter",
   authors: [{ name: AUTHOR, url: AUTHOR_URL }],
   creator: AUTHOR,
@@ -38,20 +33,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0e",
+  themeColor: "#09090b",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
-      <body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="bg-zinc-950 font-sans text-zinc-50 antialiased">
+        <ScrollProgress />
         <a className="skip" href="#content">
           Skip to content
         </a>
         <Header />
-        <main id="content">{children}</main>
+        <main id="content" className="mx-auto min-h-[70vh] w-full max-w-6xl border-x border-white/10">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

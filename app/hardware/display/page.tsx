@@ -1,5 +1,8 @@
-import { OledDemo } from "@/components/OledScreen";
-import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
+import { FeatureRow } from "@/components/FeatureRow";
+import { Breadcrumbs, HardwareNav, Sources } from "@/components/PageHero";
+import { ShineBorder } from "@/components/ui/shine-border";
+import { OledTheater } from "@/components/visual/OledTheater";
+import { WaveLines } from "@/components/visual/WaveLines";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -11,87 +14,59 @@ export const metadata = pageMeta({
 
 export default function DisplayPage() {
   return (
-    <div className="wrap prose">
-      <Breadcrumbs
-        items={[{ href: "/", label: "Home" }, { href: "/hardware/", label: "Hardware" }, { label: "Display" }]}
-      />
-      <PageHero
-        kicker="PH-DOC / 03.3"
-        title="A 128×64 screen, four states."
-        lede="The officer watches this panel: Ready, then Connected, then a progress bar, then DONE. The host drives the last two with SHOW and DONE. The firmware keeps drawing if the module is missing."
-      />
+    <div className="wrap">
+      <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/hardware/", label: "Hardware" }, { label: "Display" }]} />
+      <header className="page-hero">
+        <p className="kicker">Display</p>
+        <h1>The screen, pixel for pixel.</h1>
+        <p className="lede">Five states from ph_screen.c. Pick one, or let them step. The caption says what the officer is seeing.</p>
+      </header>
       <HardwareNav current="display" />
-      <div className="split">
-        <OledDemo />
-        <div>
-          <h2>Wiring</h2>
-          <div className="table-wrap">
-            <table>
-              <caption className="sr-only">OLED wiring</caption>
-              <thead>
-                <tr>
-                  <th scope="col">OLED pin</th>
-                  <th scope="col">FireBeetle 2 ESP32-P4</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>VCC</td><td>3V3</td></tr>
-                <tr><td>GND</td><td>GND</td></tr>
-                <tr><td>SDA</td><td>IO7</td></tr>
-                <tr><td>SCL</td><td>IO8</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Board pull-ups are 2.2 kΩ to 3V3, so the module&apos;s own pull-ups may stay. I2C defaults to address
-            0x3C and 400 kHz. Some modules use 0x3D. <code>CONFIG_PH_OLED_ROTATE_180</code> flips the picture if
-            a mount places the glass upside down. The repository does not specify an enclosure, a cable, or a
-            particular OLED colour. The framebuffer is 1-bit.
-          </p>
-        </div>
-      </div>
 
-      <h2>What each state shows</h2>
-      <div className="table-wrap">
-        <table>
-          <caption className="sr-only">OLED screen states</caption>
-          <thead>
-            <tr>
-              <th scope="col">When</th>
-              <th scope="col">Layout in ph_screen.c</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Power on</td>
-              <td>PocketHunter, a rule, the device ID, then Ready, No SD card, or another status such as Counter error.</td>
-            </tr>
-            <tr>
-              <td>Host configured, no SHOW yet</td>
-              <td>Connected, large, then “Start the PC from this device, or open START-HERE”.</td>
-            </tr>
-            <tr>
-              <td>SHOW pct text</td>
-              <td>A bar for 0–100, or no bar if pct is “-”. Text is word-wrapped to 3 lines of 21 characters.</td>
-            </tr>
-            <tr>
-              <td>DONE text</td>
-              <td>DONE at 3× scale, then the text. The officer sheet says to remove the device at DONE. The PC in boot mode switches itself off.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>
-        The face is a 5×7 font in a 6×8 cell, so the panel is 21 columns by 8 rows. Glyphs are the Adafruit-GFX
-        classic font, BSD, vendored in the firmware. The green user LED (GPIO3) is separate: it lights while a
-        host has configured the USB device, and it is not a pixel on this panel.
-      </p>
+      <FeatureRow
+        eyebrow="128 × 64"
+        title="A status face, not a menu."
+        visual={
+          <ShineBorder>
+            <div className="p-4">
+              <OledTheater />
+            </div>
+          </ShineBorder>
+        }
+      >
+        <p>
+          The panel is a 0.96 inch SSD1306, 128×64, one bit per pixel, on I2C. VCC goes to 3V3, GND to GND, SDA
+          to IO7, SCL to IO8. The board pull-ups are 2.2 kΩ. The address defaults to 0x3C at 400 kHz. Some modules
+          use 0x3D. CONFIG_PH_OLED_ROTATE_180 flips the picture when the module is mounted the other way up.
+        </p>
+        <p>
+          The face is a 5×7 font in a 6×8 cell, 21 columns by 8 rows. A missing panel is not a failure. The
+          repository does not name an enclosure, a cable, or a panel color. The green LED on GPIO3 is a separate
+          part: it lights while a host has configured USB, and it is not one of these pixels.
+        </p>
+      </FeatureRow>
+
+      <FeatureRow
+        flip
+        eyebrow="The two wires"
+        title="SDA and SCL move. The clock trace is the card, not the screen."
+        visual={<WaveLines />}
+      >
+        <p>
+          I2C is configured at 400 kHz. The SD slot is configured at 40 MHz. The drawing shows which lines the
+          firmware drives. It is not a scope capture and it is not a timing measurement.
+        </p>
+        <p>
+          Progress text on the panel is whatever the collector sends with SHOW. “Remove device” is the live
+          collector’s DONE text. Boot mode uses a different string, “DONE - remove device”.
+        </p>
+      </FeatureRow>
+
       <Sources
         files={[
-          { path: "firmware/README.md", note: "OLED wiring and the note that a missing panel is fine" },
-          { path: "firmware/main/ph_screen.c", note: "Exact pixel layout of each state" },
+          { path: "firmware/README.md", note: "OLED wiring and a missing panel is fine" },
+          { path: "firmware/main/ph_screen.c", note: "Pixel layout of each state" },
           { path: "docs/DEVICE-PROTOCOL.md", note: "SHOW, DONE, and the screen-state table" },
-          { path: "firmware/third_party_licenses/Adafruit-GFX-LICENSE.txt", note: "Font licence" },
         ]}
       />
     </div>
