@@ -38,7 +38,7 @@ export function Terminal({
         <span className="size-2 rounded-full bg-white/20" />
         <span className="ml-2 font-mono text-[11px] tracking-wide text-zinc-500">{title}</span>
       </div>
-      <pre className="max-h-[280px] min-w-0 overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-zinc-300">
+      <pre className="h-[280px] min-w-0 overflow-auto p-4 font-mono text-[12.5px] leading-relaxed text-zinc-300 sm:h-[320px] lg:h-[360px]">
         {lines.slice(0, shown).map((line, i) => (
           <div key={`${line.text}-${i}`} className={line.kind === "in" ? "text-white" : line.kind === "note" ? "text-zinc-500" : "text-[#f5c542]"}>
             {line.kind === "in" ? "> " : line.kind === "out" ? "< " : ""}

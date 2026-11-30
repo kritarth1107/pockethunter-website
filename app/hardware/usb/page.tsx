@@ -1,4 +1,6 @@
+import { More } from "@/components/More";
 import { ProtocolBench } from "@/components/ProtocolBench";
+import { UsbFlow } from "@/components/UsbFlow";
 import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
 import { pageMeta } from "@/lib/site";
 
@@ -18,9 +20,10 @@ export default function UsbPage() {
       <PageHero
         kicker="PH-DOC / 03.4"
         title="Two Type-C sockets, one protocol."
-        lede="The High-Speed OTG port is what a suspect PC or an investigator's PC sees. The other Type-C is only for logs and flashing. PH1 is a text protocol on the virtual serial port."
+        lede="U8 is the evidence port. U5 is logs and flashing. PH1 is one line in, one line out."
       />
       <HardwareNav current="usb" />
+      <UsbFlow />
 
       <h2>Sockets</h2>
       <div className="table-wrap">
@@ -52,13 +55,15 @@ export default function UsbPage() {
           </tbody>
         </table>
       </div>
-      <p>
-        Either port powers the board. Which connector is silk-screened “HIGH-SPEED USB OTG” is unverified: the
-        schematic only names U5 and U8. TinyUSB runs on rhport 1, which on the ESP32-P4 is the USB 2.0 HS
-        controller. The stack is plain <code>espressif/tinyusb</code> 0.21.0~6, not esp_tinyusb, so this
-        firmware can own the MSC callbacks and the per-sector write guard. VID/PID default to 0x1209/0x0001,
-        the pid.codes test ID. Get a real PID before shipping. Hosts find the device by the product string.
-      </p>
+      <More summary="Which socket is which, and the USB IDs">
+        <p>
+          Either port powers the board. Which connector is silk-screened “HIGH-SPEED USB OTG” is unverified: the
+          schematic only names U5 and U8. TinyUSB runs on rhport 1, which on the ESP32-P4 is the USB 2.0 HS
+          controller. The stack is plain <code>espressif/tinyusb</code> 0.21.0~6, not esp_tinyusb, so this
+          firmware can own the MSC callbacks and the per-sector write guard. VID/PID default to 0x1209/0x0001,
+          the pid.codes test ID. Get a real PID before shipping. Hosts find the device by the product string.
+        </p>
+      </More>
 
       <h2>USB identity</h2>
       <div className="table-wrap">
@@ -76,27 +81,32 @@ export default function UsbPage() {
           </tbody>
         </table>
       </div>
-      <p>
-        Windows uses a USBSER COM port. macOS uses <code>/dev/cu.usbmodem*</code>. The names above are what the
-        firmware expects; enumeration on real operating systems is still on the unverified list. No driver
-        install is required on Windows 10+, Linux or macOS.
-      </p>
+      <More summary="How Windows, Linux and macOS name the port">
+        <p>
+          Windows uses a USBSER COM port. macOS uses <code>/dev/cu.usbmodem*</code>. The names above are what the
+          firmware expects; enumeration on real operating systems is still on the unverified list. No driver
+          install is required on Windows 10+, Linux or macOS.
+        </p>
+      </More>
 
       <h2>PH1, on the bench</h2>
-      <p>
-        The host sends one ASCII line, at most 300 bytes, ending in newline. The device answers exactly one
-        line, <code>OK</code> or <code>ERR &lt;reason&gt;</code>. Commands are case-sensitive. Empty lines are
-        ignored. Replies end with a single newline.
-      </p>
+      <p className="text-sm text-zinc-500">One ASCII line in. Exactly one OK or ERR line back. Click a command.</p>
       <ProtocolBench />
-      <p>
-        Error reasons implemented in the firmware: unknown, toolong, syntax, nonce, seal, time, label, pct,
-        token, sign, counter, internal. <code>nonce</code> and <code>seal</code> must be 64 lower-case hex
-        characters. <code>label</code> is 1–64 characters from <code>[A-Za-z0-9._-]</code>. The UNLOCK token is
-        128 hex characters, either case, an Ed25519 signature over <code>PH1|unlock|&lt;ID&gt;|&lt;counter&gt;</code>{" "}
-        checked with the vendor public key compiled in from <code>license/public.key</code>. Monocypher 4.0.3
-        does that check. A token works once, because the counter moves first.
-      </p>
+      <More summary="Line rules and error reasons">
+        <p>
+          The host sends one ASCII line, at most 300 bytes, ending in newline. The device answers exactly one
+          line, <code>OK</code> or <code>ERR &lt;reason&gt;</code>. Commands are case-sensitive. Empty lines are
+          ignored. Replies end with a single newline.
+        </p>
+        <p>
+          Error reasons implemented in the firmware: unknown, toolong, syntax, nonce, seal, time, label, pct,
+          token, sign, counter, internal. <code>nonce</code> and <code>seal</code> must be 64 lower-case hex
+          characters. <code>label</code> is 1–64 characters from <code>[A-Za-z0-9._-]</code>. The UNLOCK token is
+          128 hex characters, either case, an Ed25519 signature over <code>PH1|unlock|&lt;ID&gt;|&lt;counter&gt;</code>{" "}
+          checked with the vendor public key compiled in from <code>license/public.key</code>. Monocypher 4.0.3
+          does that check. A token works once, because the counter moves first.
+        </p>
+      </More>
       <Sources
         files={[
           { path: "docs/DEVICE-PROTOCOL.md", note: "Identity, commands, signed messages" },

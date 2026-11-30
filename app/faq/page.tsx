@@ -30,8 +30,20 @@ export default function FaqPage() {
       <PageHero
         kicker="PH-DOC / 07"
         title="Questions the docs already answer."
-        lede="Short answers first, then the detail that makes them precise. Each one is taken from the README, the firmware notes, the protocol, the boot document or the security policy. If the repository does not say it, it is not here."
+        lede="Open a question. If the repository does not say it, it is not here."
       />
+      <div className="bento cols-3 mb-6">
+        {[
+          ["Device", "USB gadget. Holds the tools and the copies."],
+          ["Collector", "Starts from the device. Installs nothing."],
+          ["Analyzer", "Later, on the investigator’s PC."],
+        ].map(([t, d]) => (
+          <div key={t}>
+            <p className="font-medium text-white">{t}</p>
+            <p className="mt-1 text-sm text-zinc-500">{d}</p>
+          </div>
+        ))}
+      </div>
       <FaqList />
     </div>
   );

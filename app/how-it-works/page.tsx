@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { CaseFiles } from "@/components/CaseFiles";
 import { HowStory } from "@/components/HowStory";
 import { JsonLd } from "@/components/JsonLd";
+import { ModeCards } from "@/components/ModeCards";
+import { More } from "@/components/More";
 import { Breadcrumbs, PageHero } from "@/components/PageHero";
 import { pageMeta, SITE } from "@/lib/site";
 
@@ -28,18 +31,24 @@ export default function HowPage() {
       <PageHero
         kicker="PH-DOC / 02"
         title="How a collection is made."
-        lede="You plug the device in. The collector copies cryptocurrency-related files onto the evidence partition and hashes each one. It does not ask questions and it does not write the report. If the device is attached, the device signs the finished folder. The diagram follows the step you are reading."
+        lede="Plug in. Copy. Hash. Sign. The diagram follows the step."
       />
-      <HowStory />
+      <ModeCards />
+      <div className="mt-8">
+        <HowStory />
+      </div>
 
-      <h2>What is written down</h2>
-      <p>
-        Each collection is a folder under <code>Cases/</code>, named with the computer name, a serial and the
-        time. The pen-drive sheet lists <code>system.json</code> for identity, <code>live/</code> for data that
-        exists only while a PC is running, <code>artifacts/</code> for copied files, <code>manifest.csv</code>{" "}
-        for every SHA-256, and <code>SEAL.sha256</code>. With the device, <code>DEVICE-SEAL.json</code> holds
-        the ECDSA P-256 signature, the counter and the device ID.
-      </p>
+      <h2 id="files">What is written down</h2>
+      <CaseFiles />
+      <More summary="Folder names and what each file is for">
+        <p>
+          Each collection is a folder under <code>Cases/</code>, named with the computer name, a serial and the
+          time. The pen-drive sheet lists <code>system.json</code> for identity, <code>live/</code> for data that
+          exists only while a PC is running, <code>artifacts/</code> for copied files, <code>manifest.csv</code>{" "}
+          for every SHA-256, and <code>SEAL.sha256</code>. With the device, <code>DEVICE-SEAL.json</code> holds
+          the ECDSA P-256 signature, the counter and the device ID.
+        </p>
+      </More>
       <div className="table-wrap">
         <table>
           <caption className="sr-only">Boot mode compared with live mode</caption>
@@ -86,36 +95,58 @@ export default function HowPage() {
       </div>
 
       <h2>What the signatures mean</h2>
-      <p>
-        Two different hashes are easy to mix up. <code>SEAL.sha256</code> is a file in the collection: it lists
-        the SHA-256 of <code>manifest.csv</code> and of <code>case.json</code>. The device does not sign that
-        file as raw bytes. It signs SHA-256 of a short ASCII message. The challenge message is{" "}
-        <code>PH1|challenge|&lt;DEVICEID&gt;|&lt;nonce&gt;</code>. The seal message is{" "}
-        <code>PH1|seal|&lt;DEVICEID&gt;|&lt;counter&gt;|&lt;seal&gt;|&lt;time&gt;|&lt;label&gt;</code>, where{" "}
-        <code>seal</code> is the lower-case hex SHA-256 of the <code>SEAL.sha256</code> file. The signature
-        comes back DER-encoded. The host supplies the time, because the device has no clock. The counter
-        increases by one before each seal and before a successful unlock, and it does not wrap.
-      </p>
-      <p>
-        The analyzer checks the signature against the device public key inside the vendor-signed licence, and
-        prints the result in the report and the chain of custody. The protocol document is explicit: this does
-        not prove the suspect PC was honest. That PC is untrusted by definition.
-      </p>
+      <div className="bento cols-2">
+        <div>
+          <p className="font-mono text-xs text-zinc-500">Challenge</p>
+          <p className="mt-2 font-mono text-sm text-white">PH1|challenge|ID|nonce</p>
+        </div>
+        <div>
+          <p className="font-mono text-xs text-zinc-500">Seal</p>
+          <p className="mt-2 font-mono text-sm text-white">PH1|seal|ID|counter|seal|time|label</p>
+        </div>
+      </div>
+      <More summary="How the two hashes differ">
+        <p>
+          Two different hashes are easy to mix up. <code>SEAL.sha256</code> is a file in the collection: it lists
+          the SHA-256 of <code>manifest.csv</code> and of <code>case.json</code>. The device does not sign that
+          file as raw bytes. It signs SHA-256 of a short ASCII message. The challenge message is{" "}
+          <code>PH1|challenge|&lt;DEVICEID&gt;|&lt;nonce&gt;</code>. The seal message is{" "}
+          <code>PH1|seal|&lt;DEVICEID&gt;|&lt;counter&gt;|&lt;seal&gt;|&lt;time&gt;|&lt;label&gt;</code>, where{" "}
+          <code>seal</code> is the lower-case hex SHA-256 of the <code>SEAL.sha256</code> file. The signature
+          comes back DER-encoded. The host supplies the time, because the device has no clock. The counter
+          increases by one before each seal and before a successful unlock, and it does not wrap.
+        </p>
+        <p>
+          The analyzer checks the signature against the device public key inside the vendor-signed licence, and
+          prints the result in the report and the chain of custody. The protocol document is explicit: this does
+          not prove the suspect PC was honest. That PC is untrusted by definition.
+        </p>
+      </More>
 
       <h2>After the drive comes back</h2>
-      <p>
-        The analyzer imports new collections into <code>Documents/PocketHunter/Cases</code>, checks hashes, and
-        opens a browser report. Each collection can produce <code>report.html</code>, <code>report.xlsx</code>{" "}
-        and <code>report.pdf</code> (case and PC details, findings, chain of custody with hashes, a
-        custody-transfer log, an examiner declaration) plus <code>REPORT.sha256</code>. Case, FIR number,
-        officer and notes are optional.
-      </p>
-      <p>
-        Report sections named in the analyzer sheet: Key Findings, Wallets &amp; Extensions, Crypto Websites,
-        Browser Activity, Hardware Wallets, Accounts &amp; Apps, Remote Access/VPN/Networks, Email, Software
-        &amp; Execution, Network, Files of Interest, All Software. Rows for seed phrases, private keys and
-        encrypted vaults are marked so an examiner sees them first.
-      </p>
+      <div className="bento cols-3">
+        {["report.html", "report.xlsx", "report.pdf"].map((name) => (
+          <div key={name}>
+            <p className="font-mono text-sm text-white">{name}</p>
+            <p className="mt-1 text-xs text-zinc-500">Plus REPORT.sha256</p>
+          </div>
+        ))}
+      </div>
+      <More summary="Where reports are written, and which sections they have">
+        <p>
+          The analyzer imports new collections into <code>Documents/PocketHunter/Cases</code>, checks hashes, and
+          opens a browser report. Each collection can produce <code>report.html</code>, <code>report.xlsx</code>{" "}
+          and <code>report.pdf</code> (case and PC details, findings, chain of custody with hashes, a
+          custody-transfer log, an examiner declaration) plus <code>REPORT.sha256</code>. Case, FIR number,
+          officer and notes are optional.
+        </p>
+        <p>
+          Report sections named in the analyzer sheet: Key Findings, Wallets &amp; Extensions, Crypto Websites,
+          Browser Activity, Hardware Wallets, Accounts &amp; Apps, Remote Access/VPN/Networks, Email, Software
+          &amp; Execution, Network, Files of Interest, All Software. Rows for seed phrases, private keys and
+          encrypted vaults are marked so an examiner sees them first.
+        </p>
+      </More>
       <p>
         <Link href="/hardware/">Hardware behind the seal</Link> · <Link href="/software/">Software map</Link> ·{" "}
         <Link href="/getting-started/">Commands</Link>

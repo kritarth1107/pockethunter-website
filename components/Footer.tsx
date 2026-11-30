@@ -3,11 +3,11 @@ import { AUTHOR, AUTHOR_URL, REPO, SECURITY_EMAIL } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    <footer className="mx-auto w-full max-w-6xl border-x border-t border-white/10">
+      <div className="grid w-full gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="sm:col-span-2">
           <div className="flex items-center gap-2">
-            <img src="/brand/icon.png" alt="" width={20} height={20} className="size-5" />
+            <img src="/brand/icon.png" alt="" width={20} height={20} className="mark size-5" />
             <span className="font-semibold tracking-tight">PocketHunter</span>
           </div>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">

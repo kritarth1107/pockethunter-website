@@ -1,3 +1,4 @@
+import { More } from "@/components/More";
 import { OledDemo } from "@/components/OledScreen";
 import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
 import { pageMeta } from "@/lib/site";
@@ -18,7 +19,7 @@ export default function DisplayPage() {
       <PageHero
         kicker="PH-DOC / 03.3"
         title="A 128×64 screen, four states."
-        lede="The officer watches this panel: Ready, then Connected, then a progress bar, then DONE. The host drives the last two with SHOW and DONE. The firmware keeps drawing if the module is missing."
+        lede="Ready, Connected, a progress bar, then DONE. A missing panel is not a failure."
       />
       <HardwareNav current="display" />
       <div className="split">
@@ -42,12 +43,27 @@ export default function DisplayPage() {
               </tbody>
             </table>
           </div>
-          <p>
-            Board pull-ups are 2.2 kΩ to 3V3, so the module&apos;s own pull-ups may stay. I2C defaults to address
-            0x3C and 400 kHz. Some modules use 0x3D. <code>CONFIG_PH_OLED_ROTATE_180</code> flips the picture if
-            a mount places the glass upside down. The repository does not specify an enclosure, a cable, or a
-            particular OLED colour. The framebuffer is 1-bit.
-          </p>
+          <div className="bento cols-2">
+            {[
+              ["Address", "0x3C, some modules 0x3D"],
+              ["Clock", "400 kHz"],
+              ["Pull-ups", "2.2 kΩ to 3V3, on the board"],
+              ["Rotate", "CONFIG_PH_OLED_ROTATE_180"],
+            ].map(([t, d]) => (
+              <div key={t}>
+                <p className="text-xs uppercase tracking-wide text-zinc-500">{t}</p>
+                <p className="text-sm text-white">{d}</p>
+              </div>
+            ))}
+          </div>
+          <More summary="Pull-ups, rotation, and what the repo does not specify">
+            <p>
+              Board pull-ups are 2.2 kΩ to 3V3, so the module&apos;s own pull-ups may stay. I2C defaults to address
+              0x3C and 400 kHz. Some modules use 0x3D. <code>CONFIG_PH_OLED_ROTATE_180</code> flips the picture if
+              a mount places the glass upside down. The repository does not specify an enclosure, a cable, or a
+              particular OLED colour. The framebuffer is 1-bit.
+            </p>
+          </More>
         </div>
       </div>
 
@@ -81,11 +97,13 @@ export default function DisplayPage() {
           </tbody>
         </table>
       </div>
-      <p>
-        The face is a 5×7 font in a 6×8 cell, so the panel is 21 columns by 8 rows. Glyphs are the Adafruit-GFX
-        classic font, BSD, vendored in the firmware. The green user LED (GPIO3) is separate: it lights while a
-        host has configured the USB device, and it is not a pixel on this panel.
-      </p>
+      <More summary="Font cell and the LED">
+        <p>
+          The face is a 5×7 font in a 6×8 cell, so the panel is 21 columns by 8 rows. Glyphs are the Adafruit-GFX
+          classic font, BSD, vendored in the firmware. The green user LED (GPIO3) is separate: it lights while a
+          host has configured the USB device, and it is not a pixel on this panel.
+        </p>
+      </More>
       <Sources
         files={[
           { path: "firmware/README.md", note: "OLED wiring and the note that a missing panel is fine" },

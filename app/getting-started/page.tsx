@@ -1,4 +1,5 @@
 import { CopyBlock } from "@/components/CopyBlock";
+import { StartPaths } from "@/components/StartPaths";
 import { Breadcrumbs, PageHero, Sources } from "@/components/PageHero";
 import { pageMeta } from "@/lib/site";
 
@@ -16,8 +17,9 @@ export default function StartPage() {
       <PageHero
         kicker="PH-DOC / 06"
         title="From a release file to a report."
-        lede="Downloads come from the GitHub releases of kritarth1107/pockethunter. Release builds check a signed pockethunter.lic that is valid for 36 months. The officer sheets in packaging/ are the field procedure; this page collects the commands those docs give."
+        lede="Pick a path. The commands under it are the ones in the officer sheets."
       />
+      <StartPaths />
 
       <h2>Release files</h2>
       <div className="table-wrap">
@@ -66,7 +68,7 @@ export default function StartPage() {
       </div>
       <CopyBlock code="sha256sum -c SHA256SUMS.txt --ignore-missing" label="Check a download" />
 
-      <h2>Boot mode, with the device</h2>
+      <h2 id="boot">Boot mode, with the device</h2>
       <ol>
         <li>Plug the device straight into a USB port of the PC, not a hub.</li>
         <li>
@@ -82,11 +84,11 @@ export default function StartPage() {
         instead, while the PC is still unlocked.
       </p>
 
-      <h2>Live mode, with the device</h2>
+      <h2 id="live">Live mode, with the device</h2>
       <p>On Windows, open the PH-SYSTEM drive and double-click START-HERE.exe. On Linux:</p>
       <CopyBlock code="sudo sh /media/<user>/PH-SYSTEM/collect-linux.sh" label="Linux live collection" />
 
-      <h2>Boot stick, no device</h2>
+      <h2 id="stick">Boot stick, no device</h2>
       <p>
         Write <code>PocketHunter-BootStick-&lt;version&gt;.img.gz</code> to a USB stick of 2 GB or more. Copy{" "}
         <code>pockethunter.lic</code> to its PH-SYSTEM partition. Collections land in <code>Cases/</code> on
@@ -98,7 +100,7 @@ gunzip -c PocketHunter-BootStick-<version>.img.gz | sudo dd of=/dev/sdX bs=4M co
         label="Write a boot stick"
       />
 
-      <h2>Pen drive, live mode only</h2>
+      <h2 id="pen">Pen drive, live mode only</h2>
       <p>Format exFAT, then unzip the pen-drive package to the root so these names sit there:</p>
       <CopyBlock
         code={`Collect.exe
@@ -122,7 +124,7 @@ sh collect-linux.sh -root /media/user/DISK`}
         label="Collect a removed disk"
       />
 
-      <h2>Android</h2>
+      <h2 id="android">Android</h2>
       <p>
         Unzip Google&apos;s SDK Platform-Tools onto the drive so <code>platform-tools</code> sits next to
         Collect.exe. On the phone, enable developer options and USB debugging, connect it, and run:
@@ -134,7 +136,7 @@ sh collect-android.sh`}
       />
       <p>Tap Allow on the phone. App-private data is not collected. The collector is tested against a simulated phone.</p>
 
-      <h2>Analyze</h2>
+      <h2 id="analyze">Analyze</h2>
       <p>
         Keep the analyzer on the investigator&apos;s PC. Put <code>pockethunter.lic</code> next to it, or in{" "}
         <code>Documents/PocketHunter</code>. Plug in the drive and start{" "}

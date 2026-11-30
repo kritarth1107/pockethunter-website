@@ -1,5 +1,7 @@
 import { FlashMap } from "@/components/FlashMap";
 import { JsonLd } from "@/components/JsonLd";
+import { KeyPath } from "@/components/KeyPath";
+import { More } from "@/components/More";
 import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
 import { pageMeta } from "@/lib/site";
 
@@ -27,23 +29,24 @@ export default function BoardPage() {
       <PageHero
         kicker="PH-DOC / 03.1"
         title="The FireBeetle board."
-        lede="PocketHunter does not design its own PCB in this repository. The firmware targets the DFRobot FireBeetle 2 ESP32-P4, part DFR1172, and quotes that board's schematic V1.0 dated 2025-04-10."
+        lede="DFR1172. Schematic V1.0, 2025-04-10. No custom PCB in this repository."
       />
       <HardwareNav current="board" />
-
-      <h2>Silicon</h2>
-      <p>
-        The documented toolchain is ESP-IDF v5.5.6 (Docker image <code>espressif/idf:v5.5.6</code>), GCC 14.2.0,
-        mbedTLS 3.6.7 and esptool 4.12.0. The default sdkconfig targets ESP32-P4 v3.x. The ECDSA peripheral path
-        used for an eFuse key works only on revision v3.0 or later. On v1.x the firmware can only run with a
-        development key, and it needs <code>sdkconfig.defaults.p4rev1</code> or it will not boot. DFRobot does
-        not state the revision fitted; the firmware README notes that a forum user reported v1.0 on early boards.
-      </p>
-      <p>
-        GPIOs the firmware README marks unavailable on this board: 14–19, 54 and 6 (ESP32-C6 co-processor SDIO),
-        9 and 12 (PDM microphone), 37 and 38 (UART0). PocketHunter does not use that co-processor, the microphone
-        or UART0. Logs go out over USB-Serial/JTAG.
-      </p>
+      <KeyPath />
+      <More summary="Toolchain, chip revision, and pins this firmware does not use">
+        <p>
+          The documented toolchain is ESP-IDF v5.5.6 (Docker image <code>espressif/idf:v5.5.6</code>), GCC 14.2.0,
+          mbedTLS 3.6.7 and esptool 4.12.0. The default sdkconfig targets ESP32-P4 v3.x. The ECDSA peripheral path
+          used for an eFuse key works only on revision v3.0 or later. On v1.x the firmware can only run with a
+          development key, and it needs <code>sdkconfig.defaults.p4rev1</code> or it will not boot. DFRobot does
+          not state the revision fitted; the firmware README notes that a forum user reported v1.0 on early boards.
+        </p>
+        <p>
+          GPIOs the firmware README marks unavailable on this board: 14–19, 54 and 6 (ESP32-C6 co-processor SDIO),
+          9 and 12 (PDM microphone), 37 and 38 (UART0). PocketHunter does not use that co-processor, the microphone
+          or UART0. Logs go out over USB-Serial/JTAG.
+        </p>
+      </More>
 
       <h2>The key that signs a case</h2>
       <div className="table-wrap">
@@ -76,31 +79,35 @@ export default function BoardPage() {
           </tbody>
         </table>
       </div>
-      <p>
-        At boot the firmware signs a test message and checks it with the exported public key. The device ID is
-        the first 8 bytes of SHA-256 of the 65-byte uncompressed public key, printed as 16 upper-case hex
-        characters. The protocol doc&apos;s example is <code>3F9A0C11D2E4B758</code>.
-      </p>
-      <p>
-        The counter is a 32-bit value in NVS. It increments and is committed before each SEAL signature and
-        before UNLOCK opens the protected sectors. It does not wrap. On an eFuse-key device the firmware burns
-        the marker <code>PHC1</code> into the first 4 bytes of eFuse BLOCK3 if that block is blank. If the
-        counter later vanishes while the marker is present, the device refuses to count or sign. The README is
-        clear about the remaining hole: someone who desolders the external SPI flash can restore old encrypted
-        NVS sectors. The P4 has no internal flash and no hardware monotonic counter large enough for 32 bits.
-        Analyzers should flag a repeated or decreasing counter.
-      </p>
+      <More summary="Device ID, counter, and the flash-desolder hole">
+        <p>
+          At boot the firmware signs a test message and checks it with the exported public key. The device ID is
+          the first 8 bytes of SHA-256 of the 65-byte uncompressed public key, printed as 16 upper-case hex
+          characters. The protocol doc&apos;s example is <code>3F9A0C11D2E4B758</code>.
+        </p>
+        <p>
+          The counter is a 32-bit value in NVS. It increments and is committed before each SEAL signature and
+          before UNLOCK opens the protected sectors. It does not wrap. On an eFuse-key device the firmware burns
+          the marker <code>PHC1</code> into the first 4 bytes of eFuse BLOCK3 if that block is blank. If the
+          counter later vanishes while the marker is present, the device refuses to count or sign. The README is
+          clear about the remaining hole: someone who desolders the external SPI flash can restore old encrypted
+          NVS sectors. The P4 has no internal flash and no hardware monotonic counter large enough for 32 bits.
+          Analyzers should flag a repeated or decreasing counter.
+        </p>
+      </More>
 
       <h2>16 MB flash map</h2>
-      <p>
-        The chip named on the schematic is a W25Q128JV, 16 MB. That is the chip’s program storage, not the
-        microSD card. The partition table starts at 0x10000 so a secure-boot and flash-encryption bootloader
-        fits in front of it. Two app slots exist because the table cannot change once flash encryption is on.
-        PH1 has no firmware-update command yet. Click a region. Widths are eased so the small partitions stay
-        clickable. The sizes in the panel are the ones in <code>partitions.csv</code> and{" "}
-        <code>sdkconfig.defaults</code>.
-      </p>
+      <p className="text-sm text-zinc-500">W25Q128JV. Click a region. Widths are eased so the small slices stay clickable.</p>
       <FlashMap />
+      <More summary="Why the table starts at 0x10000 and has two app slots">
+        <p>
+          The chip named on the schematic is a W25Q128JV, 16 MB. That is the chip’s program storage, not the
+          microSD card. The partition table starts at 0x10000 so a secure-boot and flash-encryption bootloader
+          fits in front of it. Two app slots exist because the table cannot change once flash encryption is on.
+          PH1 has no firmware-update command yet. The sizes in the panel are the ones in <code>partitions.csv</code>{" "}
+          and <code>sdkconfig.defaults</code>.
+        </p>
+      </More>
       <div className="table-wrap">
         <table>
           <caption className="sr-only">Custom partition table</caption>
@@ -148,13 +155,28 @@ export default function BoardPage() {
       </div>
 
       <h2>Release lock-down</h2>
-      <p>
-        <code>sdkconfig.defaults.release</code> turns on Secure Boot v2 (RSA-3072), flash encryption in release
-        mode (XTS-AES-128, key generated on the chip), Secure Download Mode and NVS encryption. The build does
-        not sign binaries. JTAG is not allowed. First boot of that image burns fuses. See the{" "}
-        <a href="/build/">build guide</a> before anyone runs it. Factory mode, which leaves the system partition
-        writable without a token, must never be shipped.
-      </p>
+      <div className="bento cols-4">
+        {[
+          ["Secure Boot v2", "RSA-3072"],
+          ["Flash encryption", "XTS-AES-128"],
+          ["NVS encryption", "On"],
+          ["JTAG", "Not allowed"],
+        ].map(([t, d]) => (
+          <div key={t}>
+            <p className="text-sm font-medium text-white">{t}</p>
+            <p className="text-xs text-zinc-500">{d}</p>
+          </div>
+        ))}
+      </div>
+      <More summary="What the release sdkconfig turns on">
+        <p>
+          <code>sdkconfig.defaults.release</code> turns on Secure Boot v2 (RSA-3072), flash encryption in release
+          mode (XTS-AES-128, key generated on the chip), Secure Download Mode and NVS encryption. The build does
+          not sign binaries. JTAG is not allowed. First boot of that image burns fuses. See the{" "}
+          <a href="/build/">build guide</a> before anyone runs it. Factory mode, which leaves the system partition
+          writable without a token, must never be shipped.
+        </p>
+      </More>
       <Sources
         files={[
           { path: "firmware/README.md", note: "Chip, flash, key, unverified items" },

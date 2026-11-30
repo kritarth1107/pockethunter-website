@@ -45,15 +45,19 @@ export function HardwareExplorer() {
       <article className="plate" aria-live="polite">
         <p className="kicker">{part.short}</p>
         <h3>{part.name}</h3>
-        <p className="muted">{part.body}</p>
         <dl className="facts">
-          {part.facts.map((f) => (
+          {part.facts.filter((f) => f.k !== "Source").map((f) => (
             <div key={f.k}>
               <dt>{f.k}</dt>
               <dd>{f.v}</dd>
             </div>
           ))}
         </dl>
+        <details className="seo">
+          <summary>What this part does</summary>
+          <p className="muted">{part.body}</p>
+          <p className="faint">Source: {part.facts.find((f) => f.k === "Source")?.v}</p>
+        </details>
       </article>
     </div>
   );

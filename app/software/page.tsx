@@ -1,5 +1,7 @@
 import { ArchMap } from "@/components/ArchMap";
+import { CaseFiles } from "@/components/CaseFiles";
 import { JsonLd } from "@/components/JsonLd";
+import { More } from "@/components/More";
 import { Breadcrumbs, PageHero, Sources } from "@/components/PageHero";
 import { pageMeta } from "@/lib/site";
 
@@ -26,11 +28,12 @@ export default function SoftwarePage() {
       <PageHero
         kicker="PH-DOC / 05"
         title="Follow one collection through the tree."
-        lede="Everything that runs on a PC is Go. go.mod says go 1.27.4, and the README says the host tools need no C compiler. The device firmware is C on ESP-IDF. Pick a directory, or walk the path one collection takes from the chip to the report."
+        lede="PC tools are Go 1.27.4. Firmware is C on ESP-IDF. Pick a directory."
       />
       <ArchMap />
 
       <h2>Evidence files</h2>
+      <CaseFiles />
       <div className="table-wrap">
         <table>
           <caption className="sr-only">Files inside a collection</caption>
@@ -124,41 +127,67 @@ export default function SoftwarePage() {
           </tbody>
         </table>
       </div>
-      <p>
-        Existing collections always open, even after a licence expires. Importing new ones needs a valid
-        licence on a release build. Source builds without <code>ENFORCE_LICENSE=1</code> do not check.
-      </p>
+      <More summary="What an expired licence still allows">
+        <p>
+          Existing collections always open, even after a licence expires. Importing new ones needs a valid
+          licence on a release build. Source builds without <code>ENFORCE_LICENSE=1</code> do not check.
+        </p>
+      </More>
 
-      <h2>Boot chain files</h2>
-      <p>
-        <code>boot/fetch-ubuntu.sh</code> verifies each download: <code>InRelease</code> with <code>gpgv</code>{" "}
-        against the Ubuntu archive keyring, <code>Packages.gz</code> against <code>InRelease</code>, every{" "}
-        <code>.deb</code> against <code>Packages</code>. Nothing from those packages is modified. The exact
-        versions ship as <code>PocketHunter-Boot-Components-&lt;version&gt;.txt</code>. The initrd holds static{" "}
-        <code>phboot</code> and about 30 signed kernel modules, decompressed, because the signature covers the
-        uncompressed file.
-      </p>
-
-      <h2>Versions and tests</h2>
-      <p>
-        Versions follow SemVer 2.0.0 and are computed from Conventional Commits by <code>scripts/next-version.sh</code>.
-        A push to <code>main</code> publishes a beta pre-release after format check, vet, unit tests, end-to-end
-        tests, a Secure Boot virtual-PC boot, and the firmware build plus its host tests. The collector&apos;s
-        source default for <code>collect.Version</code> is <code>0.4.0-dev</code>; release builds inject the real
-        version. The firmware tree reports <code>1.0.0</code>.
-      </p>
+      <h2>Boot chain</h2>
+      <div className="bento cols-4">
+        {[
+          ["InRelease", "gpgv + Ubuntu keyring"],
+          ["Packages.gz", "Checked against InRelease"],
+          [".deb files", "Checked against Packages"],
+          ["initrd", "Static phboot, unmodified"],
+        ].map(([t, d]) => (
+          <div key={t}>
+            <p className="font-mono text-sm text-white">{t}</p>
+            <p className="mt-1 text-xs text-zinc-500">{d}</p>
+          </div>
+        ))}
+      </div>
+      <More summary="How the boot files are verified">
+        <p>
+          <code>boot/fetch-ubuntu.sh</code> verifies each download: <code>InRelease</code> with <code>gpgv</code>{" "}
+          against the Ubuntu archive keyring, <code>Packages.gz</code> against <code>InRelease</code>, every{" "}
+          <code>.deb</code> against <code>Packages</code>. Nothing from those packages is modified. The exact
+          versions ship as <code>PocketHunter-Boot-Components-&lt;version&gt;.txt</code>. The initrd holds static{" "}
+          <code>phboot</code> and about 30 signed kernel modules, decompressed, because the signature covers the
+          uncompressed file.
+        </p>
+        <p>
+          Versions follow SemVer 2.0.0 and are computed from Conventional Commits by <code>scripts/next-version.sh</code>.
+          A push to <code>main</code> publishes a beta pre-release after format check, vet, unit tests, end-to-end
+          tests, a Secure Boot virtual-PC boot, and the firmware build plus its host tests. The collector&apos;s
+          source default for <code>collect.Version</code> is <code>0.4.0-dev</code>; release builds inject the real
+          version. The firmware tree reports <code>1.0.0</code>.
+        </p>
+      </More>
 
       <h2>Third-party components</h2>
-      <ul>
-        <li>Velocidex regparser and evtx, Apache-2.0, for offline hives and event logs.</li>
-        <li>Ubuntu&apos;s signed shim, GRUB and kernel, downloaded and verified at build time, unmodified.</li>
-        <li>TinyUSB (MIT), Monocypher 4.0.3 (BSD-2-Clause / CC0), ESP-IDF (Apache-2.0).</li>
-        <li>Adafruit-GFX classic 5×7 font, BSD, for the OLED. Copyright © 2012 Adafruit Industries.</li>
-      </ul>
-      <p>
-        The program itself is AGPL-3.0-or-later, copyright © 2026 Kritarth Agrawal. If you modify it and
-        distribute it, or offer it over a network, the same licence requires the modified source.
-      </p>
+      <div className="bento cols-2">
+        {[
+          ["regparser, evtx", "Apache-2.0"],
+          ["Ubuntu shim, GRUB, kernel", "Verified, unmodified"],
+          ["TinyUSB", "MIT"],
+          ["Monocypher 4.0.3", "BSD-2-Clause / CC0"],
+          ["ESP-IDF", "Apache-2.0"],
+          ["Adafruit-GFX 5×7", "BSD, © 2012 Adafruit"],
+        ].map(([t, d]) => (
+          <div key={t}>
+            <p className="text-sm text-white">{t}</p>
+            <p className="text-xs text-zinc-500">{d}</p>
+          </div>
+        ))}
+      </div>
+      <More summary="The program licence">
+        <p>
+          The program itself is AGPL-3.0-or-later, copyright © 2026 Kritarth Agrawal. If you modify it and
+          distribute it, or offer it over a network, the same licence requires the modified source.
+        </p>
+      </More>
       <Sources
         files={[
           { path: "README.md", note: "Repository layout, evidence handling, versioning" },

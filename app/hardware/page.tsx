@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HardwareExplorer } from "@/components/HardwareExplorer";
+import { HardwareScroll } from "@/components/HardwareScroll";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
 import { SITE, pageMeta } from "@/lib/site";
@@ -35,7 +36,7 @@ export default function HardwarePage() {
       <PageHero
         kicker="PH-DOC / 03"
         title="One board, a card, and a screen."
-        lede="PocketHunter does not ship its own PCB design. The firmware targets a DFRobot FireBeetle 2 ESP32-P4, part DFR1172, plus a microSD card in that board’s TF slot and a 0.96 inch SSD1306 screen. 128 GB is the card size used as an example in the firmware README, not a requirement. Click a part. The sentences under the diagram say what that part does for a collection."
+        lede="Click a part. The chip is a DFRobot FireBeetle 2 ESP32-P4, DFR1172."
       />
       <HardwareNav current="overview" />
       <div className="callout warn">
@@ -44,6 +45,8 @@ export default function HardwarePage() {
         been run on the board. Pin roles below come from the firmware README&apos;s reading of the DFRobot wiki,
         schematic V1.0 (2025-04-10) and ESP-IDF headers — not from a board bring-up.
       </div>
+      <HardwareScroll />
+      <h2 className="mt-10">Click a part</h2>
       <HardwareExplorer />
       <section className="cards" style={{ marginTop: "1.2rem" }}>
         <Link className="card" href="/hardware/board/">
