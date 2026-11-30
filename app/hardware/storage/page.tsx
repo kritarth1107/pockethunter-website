@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta({
   title: "microSD evidence disk",
   description:
-    "PocketHunter exposes the whole microSD card as one USB disk: a write-protected PH-SYSTEM partition and a writable PH-EVIDENCE partition. SDMMC slot 0, 4-bit, 40 MHz.",
+    "PocketHunter exposes the whole microSD card as one USB disk. PH-SYSTEM refuses writes while locked. PH-EVIDENCE accepts them. The disk itself is reported writable. SDMMC slot 0, 4-bit, 40 MHz.",
   path: "/hardware/storage/",
 });
 
@@ -21,6 +21,12 @@ export default function StoragePage() {
         lede="The TF slot is SDMMC slot 0 in 4-bit mode at 40 MHz. The whole card is a single USB disk so UEFI firmware can boot it. Writes to the front of the card are refused unless the vendor unlocks them."
       />
       <HardwareNav current="storage" />
+      <p>
+        The officer sheet calls these two drives: PH-SYSTEM, which it describes as read-only, and PH-EVIDENCE,
+        which is writable. They are two partitions on one USB disk. The disk reports itself writable, with no
+        write-protect bit in MODE SENSE, so the computer will mount PH-EVIDENCE read-write. A write that touches
+        PH-SYSTEM, the gap, or the MBR is refused with DATA PROTECT unless an UNLOCK token was accepted.
+      </p>
       <DiskMap />
 
       <h2>Why one disk</h2>
@@ -65,9 +71,10 @@ export default function StoragePage() {
         GPIO45, and polled with CMD13 when idle. Insert and remove raise UNIT ATTENTION 06/28/00.
       </p>
       <p>
-        Kconfig describes 40000 kHz as SD High Speed, a 25 MB/s bus. UHS-I would need 1.8 V signalling, which
-        this board does not switch. MSC transfers are synchronous, in 32 KiB chunks. Throughput on a real card
-        is on the firmware README&apos;s unverified list.
+        The Kconfig help calls 40000 kHz “SD High Speed (25 MB/s bus)”. That is the comment on the setting, not
+        a speed measured on a card. UHS-I would need 1.8 V signalling, which this board does not switch. MSC
+        transfers are synchronous, in 32 KiB chunks. Throughput on a real card is on the firmware README&apos;s
+        unverified list.
       </p>
 
       <h2>Power to the card</h2>

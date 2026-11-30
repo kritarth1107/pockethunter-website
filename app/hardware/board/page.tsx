@@ -1,3 +1,4 @@
+import { FlashMap } from "@/components/FlashMap";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, HardwareNav, PageHero, Sources } from "@/components/PageHero";
 import { pageMeta } from "@/lib/site";
@@ -92,10 +93,14 @@ export default function BoardPage() {
 
       <h2>16 MB flash map</h2>
       <p>
-        The chip named on the schematic is a W25Q128JV, 16 MB. The partition table offset is 0x10000, leaving
-        room for a secure-boot and flash-encryption bootloader. Two OTA slots exist because the table cannot
-        change once flash encryption is on. The PH1 protocol has no update command yet.
+        The chip named on the schematic is a W25Q128JV, 16 MB. That is the chip’s program storage, not the
+        microSD card. The partition table starts at 0x10000 so a secure-boot and flash-encryption bootloader
+        fits in front of it. Two app slots exist because the table cannot change once flash encryption is on.
+        PH1 has no firmware-update command yet. Click a region. Widths are eased so the small partitions stay
+        clickable. The sizes in the panel are the ones in <code>partitions.csv</code> and{" "}
+        <code>sdkconfig.defaults</code>.
       </p>
+      <FlashMap />
       <div className="table-wrap">
         <table>
           <caption className="sr-only">Custom partition table</caption>

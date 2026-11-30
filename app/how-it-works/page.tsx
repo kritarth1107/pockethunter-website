@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { HowStory } from "@/components/HowStory";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHero } from "@/components/PageHero";
-import { SignalFlow } from "@/components/SignalFlow";
 import { pageMeta, SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -28,9 +28,9 @@ export default function HowPage() {
       <PageHero
         kicker="PH-DOC / 02"
         title="How a collection is made."
-        lede="The collector asks no questions. It records the PC, copies crypto-related evidence with a SHA-256 per file, and seals the folder. If the device is attached, the device signs that seal."
+        lede="You plug the device in. The collector copies cryptocurrency-related files onto the evidence partition and hashes each one. It does not ask questions and it does not write the report. If the device is attached, the device signs the finished folder. The diagram follows the step you are reading."
       />
-      <SignalFlow />
+      <HowStory />
 
       <h2>What is written down</h2>
       <p>
@@ -58,7 +58,7 @@ export default function HowPage() {
             </tr>
             <tr>
               <th scope="row">Suspect OS</th>
-              <td>Does not start. Disks are read-only in the kernel, journals are not replayed.</td>
+              <td>Does not start. Disks are marked read-only, and file-system journals are not replayed. Registry hive transaction logs are copied and replayed later by the analyzer, on a temporary copy.</td>
               <td>Already running. Evidence is read through that OS.</td>
             </tr>
             <tr>
@@ -87,11 +87,14 @@ export default function HowPage() {
 
       <h2>What the signatures mean</h2>
       <p>
-        The challenge message is <code>PH1|challenge|&lt;DEVICEID&gt;|&lt;nonce&gt;</code>. The seal message is{" "}
-        <code>PH1|seal|&lt;DEVICEID&gt;|&lt;counter&gt;|&lt;seal&gt;|&lt;time&gt;|&lt;label&gt;</code>. The device
-        signs SHA-256 of that ASCII message with ECDSA P-256 and returns a DER signature. The host supplies the
-        time, because the device has no clock. The counter only increases, once per seal and once per successful
-        unlock, so each signature is tied to a collection number.
+        Two different hashes are easy to mix up. <code>SEAL.sha256</code> is a file in the collection: it lists
+        the SHA-256 of <code>manifest.csv</code> and of <code>case.json</code>. The device does not sign that
+        file as raw bytes. It signs SHA-256 of a short ASCII message. The challenge message is{" "}
+        <code>PH1|challenge|&lt;DEVICEID&gt;|&lt;nonce&gt;</code>. The seal message is{" "}
+        <code>PH1|seal|&lt;DEVICEID&gt;|&lt;counter&gt;|&lt;seal&gt;|&lt;time&gt;|&lt;label&gt;</code>, where{" "}
+        <code>seal</code> is the lower-case hex SHA-256 of the <code>SEAL.sha256</code> file. The signature
+        comes back DER-encoded. The host supplies the time, because the device has no clock. The counter
+        increases by one before each seal and before a successful unlock, and it does not wrap.
       </p>
       <p>
         The analyzer checks the signature against the device public key inside the vendor-signed licence, and

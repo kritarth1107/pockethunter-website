@@ -11,7 +11,7 @@ export const HW_PARTS: HwPart[] = [
     id: "oled",
     name: "SSD1306 OLED",
     short: "0.96 in · 128×64 · I2C",
-    body: "Status screen. The firmware draws boot, connected, progress and DONE states into a 1-bit framebuffer and pushes it with the esp_lcd SSD1306 driver. A missing panel is not an error. The picture can be rotated 180° if a mount places the module upside down. The repository does not describe an enclosure.",
+    body: "The screen the officer watches. It is a 0.96 inch SSD1306, 128 by 64 pixels, one bit per pixel. The firmware draws boot, connected, progress and DONE into a framebuffer and sends that picture over I2C with the esp_lcd SSD1306 driver. If the panel is missing, the device still runs. CONFIG_PH_OLED_ROTATE_180 turns the picture 180° when the module is mounted upside down. The firmware README mentions an enclosure only as that reason. It does not give a case size, a cable, or a part number.",
     facts: [
       { k: "Resolution", v: "128×64, 1-bpp" },
       { k: "Bus", v: "I2C, default 400 kHz" },
@@ -36,7 +36,7 @@ export const HW_PARTS: HwPart[] = [
     id: "esp",
     name: "ESP32-P4",
     short: "DFRobot FireBeetle 2 · DFR1172",
-    body: "The controller. USB 2.0 High-Speed runs on the on-chip UTMI PHY (TinyUSB rhport 1). The production signing key is an eFuse block used by the ECDSA peripheral, and that path needs chip revision v3.0 or later with ESP-IDF v5.5. The firmware README says DFRobot does not state which revision is fitted, and that the firmware has not been run on the board.",
+    body: "The computer on the board. PocketHunter does not design its own PCB in this repository. The firmware targets a DFRobot FireBeetle 2 ESP32-P4, part DFR1172. USB 2.0 High-Speed uses the chip’s UTMI PHY (TinyUSB on rhport 1). A production signing key sits in an eFuse block that only the ECDSA peripheral can use, and that path needs chip revision v3.0 or later with ESP-IDF v5.5. DFRobot does not state which revision is fitted. The firmware has not been run on the board.",
     facts: [
       { k: "Board", v: "FireBeetle 2 ESP32-P4 (DFR1172)" },
       { k: "IDF", v: "v5.5.6 in the documented Docker image" },
@@ -112,7 +112,7 @@ export const HW_PARTS: HwPart[] = [
     facts: [
       { k: "CLK / CMD", v: "GPIO43 / GPIO44" },
       { k: "D0–D3", v: "GPIO39, 40, 41, 42" },
-      { k: "Clock", v: "40 MHz (Kconfig: SD High Speed, 25 MB/s bus)" },
+      { k: "Clock", v: "40 MHz default. Kconfig calls that “SD High Speed (25 MB/s bus)”. That line is the help text, not a measured speed. Throughput is unverified." },
       { k: "Detect", v: "None" },
       { k: "Source", v: "firmware/README.md, Kconfig" },
     ],
@@ -121,7 +121,7 @@ export const HW_PARTS: HwPart[] = [
     id: "sd",
     name: "microSD card",
     short: "Whole card is one USB disk",
-    body: "The card is the evidence medium. The firmware README gives 128 GB as an example. A card smaller than the protected prefix plus 64 MiB is refused (“SD card too small”). With no usable card the disk answers NOT READY / MEDIUM NOT PRESENT and INFO reports disk=0. The card is re-probed every second, with a power cycle through the board's card power switch.",
+    body: "The card is where the evidence is stored. The officer sees two volumes, PH-SYSTEM and PH-EVIDENCE, because they are two partitions. Underneath, the PC sees one USB disk: the whole card. The firmware README gives 128 GB as an example size, not a requirement. A card smaller than the protected prefix plus 64 MiB is refused with the text “SD card too small”. With no usable card, INFO reports disk=0 and the disk answers NOT READY / MEDIUM NOT PRESENT. The card is re-probed every second, including a power cycle through the board’s card-power switch.",
     facts: [
       { k: "Example", v: "128 GB, as written in the firmware README" },
       { k: "Minimum", v: "Larger than sys + 64 MiB" },

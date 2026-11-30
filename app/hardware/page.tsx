@@ -34,8 +34,8 @@ export default function HardwarePage() {
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Hardware" }]} />
       <PageHero
         kicker="PH-DOC / 03"
-        title="The collector, part by part."
-        lede="A USB-stick-like gadget: DFRobot FireBeetle 2 ESP32-P4 (DFR1172), a microSD card in the TF slot (128 GB is the example in the firmware README), and a 0.96 inch SSD1306 128×64 I2C OLED. The firmware implements protocol PH1."
+        title="One board, a card, and a screen."
+        lede="PocketHunter does not ship its own PCB design. The firmware targets a DFRobot FireBeetle 2 ESP32-P4, part DFR1172, plus a microSD card in that board’s TF slot and a 0.96 inch SSD1306 screen. 128 GB is the card size used as an example in the firmware README, not a requirement. Click a part. The sentences under the diagram say what that part does for a collection."
       />
       <HardwareNav current="overview" />
       <div className="callout warn">
@@ -54,7 +54,7 @@ export default function HardwarePage() {
         <Link className="card" href="/hardware/storage/">
           <span className="index-no">Storage</span>
           <h3>microSD disk</h3>
-          <p>4-bit SDMMC, write-protected system partition, evidence on the rest of the card.</p>
+          <p>One USB disk. Writes to PH-SYSTEM are refused while locked. Evidence sits on the rest of the card.</p>
         </Link>
         <Link className="card" href="/hardware/display/">
           <span className="index-no">Display</span>

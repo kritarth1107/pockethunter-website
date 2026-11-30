@@ -76,7 +76,7 @@ export default function DisplayPage() {
             </tr>
             <tr>
               <td>DONE text</td>
-              <td>DONE at 3× scale, then the text. The officer sheet says to remove the device at DONE. The PC in boot mode switches itself off.</td>
+              <td>DONE at 3× scale, then the text the collector sent. The live collector sends “Remove device” (cmd/collect). Boot mode sends “DONE - remove device”, waits eight seconds, and powers the PC off (cmd/phboot). The officer sheet for both says to remove the device when the screen shows DONE.</td>
             </tr>
           </tbody>
         </table>

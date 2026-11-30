@@ -68,9 +68,11 @@ function textWidth(text: string, scale: number) {
 export function OledScreen({
   state,
   caption,
+  bare = false,
 }: {
   state: OledState;
   caption?: string;
+  bare?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -149,9 +151,20 @@ export function OledScreen({
     }
   }, [state]);
 
+  const canvas = (
+    <canvas
+      ref={ref}
+      width={W}
+      height={H}
+      role="img"
+      aria-label={caption || "PocketHunter OLED preview"}
+      className={bare ? "oled-canvas h-full w-full" : "oled-canvas"}
+    />
+  );
+  if (bare) return canvas;
   return (
     <figure className="oled-bezel">
-      <canvas ref={ref} width={W} height={H} role="img" aria-label={caption || "PocketHunter OLED preview"} />
+      {canvas}
       {caption ? <figcaption className="figure-cap">{caption}</figcaption> : null}
     </figure>
   );

@@ -26,7 +26,7 @@ export default function SoftwarePage() {
       <PageHero
         kicker="PH-DOC / 05"
         title="Follow one collection through the tree."
-        lede="The programs are Go. The module in this repository says go 1.27.4, and the README says no C compiler is needed for the host tools. The device itself is C on ESP-IDF. Select a package, or walk the path a collection takes."
+        lede="Everything that runs on a PC is Go. go.mod says go 1.27.4, and the README says the host tools need no C compiler. The device firmware is C on ESP-IDF. Pick a directory, or walk the path one collection takes from the chip to the report."
       />
       <ArchMap />
 
@@ -47,7 +47,7 @@ export default function SoftwarePage() {
             </tr>
             <tr>
               <td>live/</td>
-              <td>Clipboard, processes, connections, DNS cache, software, tasks, USB history. Empty of those things in boot mode, because they are not on disk.</td>
+              <td>Written only by collectLive(), when the collector is running on the live PC: clipboard, processes, connections, DNS cache, software, tasks, USB history. Boot mode sets Live to false, so those files are not created. A note is stored instead: “Live data not collected: the disk was not the running system (-root)”.</td>
             </tr>
             <tr>
               <td>artifacts/</td>
@@ -67,7 +67,7 @@ export default function SoftwarePage() {
             </tr>
             <tr>
               <td>case.json</td>
-              <td>Holds the licence ID, licensee, expiry, and the device ID or pen-drive serial, which the reports also print.</td>
+              <td>The collection record the collector writes at the end: host name, collector version, OS, start and finish times, whether it was a live run, file counts, locked paths, notes, the device ID or pen-drive serial, and the licence check (id, licensee, agency, expiry). SEAL.sha256 covers this file and manifest.csv.</td>
             </tr>
           </tbody>
         </table>
